@@ -89,6 +89,15 @@ export const siteConfig: SiteConfig = {
   },
   projects: [
     {
+      title: "upkeep",
+      description:
+        "Starts a project's services from one terminal screen: it finds what can run in a repo, starts what you pick in the right order, and shows every service's status and logs.",
+      year: "2026",
+      tags: ["Go", "TUI", "Dev Tools", "Cross-Platform"],
+      repo: "https://github.com/benfo/upkeep",
+      featured: true,
+    },
+    {
       title: "Oak",
       description:
         "A modern, keyboard-friendly Git GUI for Windows (with experimental Linux support), designed for speed and clarity.",
