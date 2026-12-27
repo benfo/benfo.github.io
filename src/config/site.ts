@@ -91,9 +91,10 @@ export const siteConfig: SiteConfig = {
     {
       title: "upkeep",
       description:
-        "Starts a project's services from one terminal screen: it finds what can run in a repo, starts what you pick in the right order, and shows every service's status and logs.",
+        "Runs a project's services from one terminal screen. It finds your .NET, Node and Docker Compose services, starts them in the right order, shows their status and logs, and keeps them running after you close it.",
       year: "2026",
-      tags: ["Go", "TUI", "Dev Tools", "Cross-Platform"],
+      tags: ["Go", "TUI", "Docker", "Cross-Platform"],
+      url: "https://www.benfourie.com/upkeep/",
       repo: "https://github.com/benfo/upkeep",
       featured: true,
     },
