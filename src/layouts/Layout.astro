@@ -52,7 +52,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <!-- Prevent theme flash on load -->
     <script is:inline>
       (function () {
-        const stored = localStorage.getItem('theme');
+        let stored;
+        try { stored = localStorage.getItem('theme'); } catch {}
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (stored === 'dark' || (!stored && prefersDark)) {
           document.documentElement.classList.add('dark');

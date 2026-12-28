@@ -2,16 +2,23 @@
 import { siteConfig } from '../config/site';
 ---
 
-<header class="pt-10 pb-8 sm:pt-14 sm:pb-12 flex items-center justify-between animate-fade-in">
+<header class="pt-10 pb-8 sm:pt-14 sm:pb-12 flex flex-wrap items-center justify-between gap-4 animate-fade-in">
   <a
+    id="personal-link"
     href="/"
-    class="group inline-flex items-center gap-2.5 text-sm font-medium tracking-tight text-zinc-900 dark:text-zinc-100 focus:outline-none"
+    class="inline-flex min-h-11 items-center gap-2.5 rounded text-sm font-medium tracking-tight text-zinc-900 dark:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500"
   >
-    <span
-      class="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-900 text-xs font-semibold tracking-tighter text-zinc-50 transition-transform duration-200 group-hover:scale-105 dark:bg-zinc-100 dark:text-zinc-900"
-    >
-      BF
-    </span>
+    <svg class="personal-mark h-8 w-9 shrink-0 text-zinc-800 dark:text-zinc-200" width="36" height="32" viewBox="8 12 68 56" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 59V19" pathLength="1" data-draw-delay="0" data-draw-duration="190" />
+        <path d="M13 19H26C35 19 40 23 40 29C40 35 35 39 26 39H13" pathLength="1" data-draw-delay="130" data-draw-duration="290" />
+        <path d="M26 39C36 39 42 43 42 49C42 55 36 59 26 59H13" pathLength="1" data-draw-delay="340" data-draw-duration="270" />
+        <path d="M51 59V19" pathLength="1" data-draw-delay="430" data-draw-duration="200" />
+        <path d="M51 19H71" pathLength="1" data-draw-delay="590" data-draw-duration="160" />
+        <path d="M51 39H67" pathLength="1" data-draw-delay="710" data-draw-duration="150" />
+      </g>
+      <circle fill="currentColor" cx="70" cy="59" r="2.5" />
+    </svg>
     <span class="font-medium">{siteConfig.name}</span>
   </a>
 
@@ -84,13 +91,65 @@ import { siteConfig } from '../config/site';
     const btn = document.getElementById('theme-toggle');
     if (!btn) return;
 
+    const updateLabel = () => {
+      btn.setAttribute('aria-label', document.documentElement.classList.contains('dark') ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    updateLabel();
+
     btn.addEventListener('click', () => {
       const root = document.documentElement;
+      root.classList.add('theme-changing');
       const isDark = root.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      updateLabel();
+      window.setTimeout(() => root.classList.remove('theme-changing'), 300);
+      try {
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      } catch {
+        // Theme switching still works when storage is unavailable.
+      }
+    });
+  };
+
+  const setupPersonalMark = () => {
+    const link = document.getElementById('personal-link');
+    const mark = link?.querySelector('svg');
+    if (!link || !mark) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cancelAnimations = () => mark.querySelectorAll('path, circle').forEach((part) => part.getAnimations().forEach((animation) => animation.cancel()));
+
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0 || window.location.pathname !== '/') return;
+      event.preventDefault();
+      cancelAnimations();
+      if (reducedMotion.matches) return;
+
+      mark.querySelectorAll('path').forEach((path) => {
+        path.animate([
+          { strokeDasharray: '1 1', strokeDashoffset: 1, opacity: 0, offset: 0 },
+          { strokeDasharray: '1 1', strokeDashoffset: 0.99, opacity: 1, offset: 0.03 },
+          { strokeDasharray: '1 1', strokeDashoffset: 0, opacity: 1, offset: 1 },
+        ], {
+          duration: Number(path.dataset.drawDuration),
+          delay: Number(path.dataset.drawDelay),
+          fill: 'backwards',
+          easing: 'cubic-bezier(0.33, 0, 0.2, 1)',
+        });
+      });
+      mark.querySelector('circle')?.animate([
+        { opacity: 0, transform: 'scale(0.4)' },
+        { opacity: 1, transform: 'scale(1.18)', offset: 0.65 },
+        { opacity: 1, transform: 'scale(1)' },
+      ], {
+        duration: 220, delay: 850, fill: 'backwards', easing: 'ease-out',
+      });
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) cancelAnimations();
     });
   };
 
   setupThemeToggle();
+  setupPersonalMark();
   document.addEventListener('astro:after-swap', setupThemeToggle);
+  document.addEventListener('astro:after-swap', setupPersonalMark);
 </script>

@@ -44,41 +44,35 @@ export const siteConfig: SiteConfig = {
   url: "https://www.benfourie.com",
   role: "Full-Stack Software Developer & Engineering Leader",
   tagline:
-    "Modernising software, solving complex problems, and building tools that keep developers in the flow.",
+    "Building delightful web interfaces, modernising software, and creating tools that keep developers in the flow.",
   about: {
     intro:
-      "I'm a full-stack web application and software developer with extensive engineering and leadership experience. I love modernising, refactoring, and testing code while solving complex problems and making teams more productive.",
+      "I'm a full-stack software developer and engineering leader. I enjoy creating web applications that are a pleasure to use, and helping teams build software that's easier to maintain.",
     paragraphs: [
-      "Across my day-to-day work and side projects, I gravitate toward fast, keyboard-first developer tools, desktop utilities, and clean web applications, mostly written in .NET/C#, Go, and TypeScript.",
-      "Outside of software, I'm a tinkerer at heart, a husband and father, and a long-distance road and trail runner.",
+      "My side projects usually start with something I want to use myself. I build developer tools, keyboard-first desktop apps, and command-line utilities, mostly in .NET/C#, Go, and TypeScript.",
     ],
     highlights: [
       {
         title: "Development",
-        subtitle: "Writing & modernising code",
+        subtitle: "Web interfaces & full-stack development",
         description:
-          "Building full-stack applications and developer tooling in .NET, Go, and TypeScript, with a focus on clean architecture and maintainability.",
+          "My day-to-day work centres on building web interfaces. I care about how they look and feel, and the small details that make them intuitive and enjoyable to use.",
       },
       {
         title: "Tinkering",
-        subtitle: "Casually improving everyday workflows",
+        subtitle: "Gadgets, electronics & automation",
         description:
-          "Dabbling in desktop utilities, CLIs, gadgets, electronics, and small automations that remove friction from daily life.",
+          "I enjoy tinkering with gadgets, electronics, and small automations that make everyday tasks easier.",
       },
       {
         title: "Running",
-        subtitle: "Moving far on roads & trails",
+        subtitle: "Roads, trails & ultras",
         description:
-          "I run far, really far. Training for and racing epic ultra-distance road and trail running events.",
-      },
-      {
-        title: "Family",
-        subtitle: "Husband & father",
-        description:
-          "Enjoying home life and everything that comes with it.",
+          "Running has been a big part of my life, with plenty of long days on roads and trails, including ultras.",
       },
     ],
     focusAreas: [
+      "Web UI Development",
       ".NET & C#",
       "TypeScript & React",
       "Go",
@@ -152,15 +146,6 @@ export const siteConfig: SiteConfig = {
       tags: ["TypeScript", "React", "Vite"],
       url: "https://www.benfourie.com/qr/",
       repo: "https://github.com/benfo/qr",
-      featured: false,
-    },
-    {
-      title: "aunit",
-      description:
-        "A lightweight unit testing library built for AutoHotkey scripts and automation suites.",
-      year: "2020",
-      tags: ["AutoHotkey", "Testing"],
-      repo: "https://github.com/benfo/aunit",
       featured: false,
     },
   ],

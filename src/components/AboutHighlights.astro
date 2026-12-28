@@ -1,0 +1,59 @@
+---
+import type { Highlight } from '../config/site';
+
+interface Props {
+  highlights: Highlight[];
+}
+
+const { highlights } = Astro.props;
+---
+
+<div class="about-highlights mt-8 grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">
+  {highlights.map((item, index) => (
+    <article class:list={['about-detail', { 'about-feature': index === 0 }]} data-about-reveal>
+      <h3 class="text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">{item.title}</h3>
+      <p class="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">{item.subtitle}</p>
+      <p class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{item.description}</p>
+    </article>
+  ))}
+</div>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        if (!reducedMotion.matches) {
+          entry.target.animate(
+            [{ opacity: 0.4, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 480, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+          );
+        }
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('[data-about-reveal]').forEach((detail) => observer.observe(detail));
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) {
+        observer.disconnect();
+        document.querySelectorAll('[data-about-reveal]').forEach((detail) => detail.getAnimations().forEach((animation) => animation.cancel()));
+      }
+    });
+  }
+</script>
+
+<style>
+  .about-detail { min-width: 0; }
+  .about-feature {
+    padding: 1.25rem;
+    border: 1px solid var(--color-zinc-200);
+    border-radius: 1rem;
+    background: var(--color-white);
+  }
+  @media (min-width: 640px) {
+    .about-feature { grid-column: 1 / -1; padding: 1.5rem; }
+    .about-detail:not(.about-feature) { padding-inline: 0.25rem; }
+  }
+  :global(.dark) .about-feature { border-color: var(--color-zinc-800); background: var(--color-zinc-900); }
+</style>
