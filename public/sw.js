@@ -9,7 +9,9 @@ self.addEventListener('activate', function (event) {
       .keys()
       .then(function (names) {
         return Promise.all(
-          names.map(function (name) {
+          names.filter(function (name) {
+            return !name.startsWith('mity-');
+          }).map(function (name) {
             return caches.delete(name);
           })
         );
@@ -22,7 +24,7 @@ self.addEventListener('activate', function (event) {
       })
       .then(function (clients) {
         clients.forEach(function (client) {
-          if ('navigate' in client) {
+          if ('navigate' in client && !new URL(client.url).pathname.startsWith('/mity-presentations/')) {
             client.navigate(client.url);
           }
         });

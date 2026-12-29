@@ -63,7 +63,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.getRegistrations().then(function (registrations) {
             for (var i = 0; i < registrations.length; i++) {
-              registrations[i].unregister();
+              if (registrations[i].scope === new URL('/', location.origin).href) {
+                registrations[i].unregister();
+              }
             }
           });
         }
